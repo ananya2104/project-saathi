@@ -560,7 +560,7 @@
           <p class="text-xs font-semibold text-slate-500">Saathi Points</p>
           <div class="mt-2 flex items-baseline justify-between">
             <h3 id="kpi-haats" class="text-2xl sm:text-3xl font-extrabold text-slate-900">10,120</h3>
-            <span id="kpi-haats-tag" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">about 172 vans</span>
+            <span id="kpi-haats-tag" class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">about 169 vans</span>
           </div>
           <p class="text-xs text-slate-500 mt-2">Self-help group women and anchor kiranas, 5 villages each</p>
         </div>
@@ -574,6 +574,32 @@
             <span id="kpi-rpo-tag" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#287819]">Cost to serve 5.2%</span>
           </div>
           <p class="text-xs text-slate-500 mt-2">Guardrail: no route scales below ₹42,000 a day</p>
+        </div>
+      </div>
+
+      <!-- MARKET HEADROOM -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#4F2170]">Market Headroom</span>
+            <h3 class="text-lg font-extrabold text-slate-900">Rural demand is there; the race is for villages</h3>
+          </div>
+          <p class="text-[10px] text-slate-400">Villages covered, as last reported by each company</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+            <div class="bg-[#F3ECF8] rounded-xl p-3"><p class="text-xl font-extrabold text-[#4F2170]">600,000+</p><p class="text-[11px] text-slate-600">villages in India, home to about 69% of people</p></div>
+            <div class="bg-[#F3ECF8] rounded-xl p-3"><p class="text-xl font-extrabold text-[#A52323]">−5%</p><p class="text-[11px] text-slate-600">rural volume, April to June 2026: shelf presence now decides share</p></div>
+            <div class="bg-amber-50 rounded-xl p-3"><p class="text-xl font-extrabold text-[#E18719]">40% → 50%</p><p class="text-[11px] text-slate-600">Britannia's rural sales target, adding 100,000 outlets a year</p></div>
+            <div class="bg-amber-50 rounded-xl p-3"><p class="text-xl font-extrabold text-[#E18719]">2×</p><p class="text-[11px] text-slate-600">Dabur's target on its 100,000 direct villages</p></div>
+          </div>
+          <div class="lg:col-span-8 space-y-2.5">
+            <div><div class="flex justify-between text-xs font-bold mb-1"><span>Nestlé India (2023)</span><span>185,000</span></div><div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-slate-400 h-3 rounded-full" style="width:100%"></div></div></div>
+            <div><div class="flex justify-between text-xs font-bold mb-1"><span>Dabur India (2025)</span><span>133,000</span></div><div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-slate-400 h-3 rounded-full" style="width:72%"></div></div></div>
+            <div><div class="flex justify-between text-xs font-bold mb-1"><span class="text-[#4F2170]">Mondelēz India today (2023)</span><span class="text-[#4F2170]">100,000+</span></div><div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-[#4F2170] h-3 rounded-full" style="width:54%"></div></div></div>
+            <div><div class="flex justify-between text-xs font-bold mb-1"><span class="text-[#E18719]">Mondelēz with Project Saathi (Year 3)</span><span class="text-[#E18719]">150,000+</span></div><div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-[#E18719] h-3 rounded-full" style="width:81%"></div></div></div>
+            <p class="text-[10px] text-slate-400">Sources: Mint and DairyNews (2023), Dabur investor material (2025), Storyboard18 (2025), NielsenIQ (2026). Year 3 figure is a team estimate.</p>
+          </div>
         </div>
       </div>
 
@@ -662,8 +688,58 @@
               </div>
               <span id="sim-payback" class="text-base font-extrabold text-[#E18719]">5.6%</span>
             </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-[#4F2170] mb-2">Impact of this one route</p>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div><p id="imp-villages" class="text-base font-extrabold text-slate-900">300</p><p class="text-[10px] text-slate-500">villages restocked weekly</p></div>
+                <div><p id="imp-saathi" class="text-base font-extrabold text-slate-900">₹975</p><p class="text-[10px] text-slate-500">Saathi allowance / month, plus own retail margin</p></div>
+                <div><p id="imp-dist" class="text-base font-extrabold text-slate-900">₹5,200</p><p class="text-[10px] text-slate-500">distributor profit / month</p></div>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- Stress test -->
+        <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <label for="sim-van" class="text-slate-700">Stress test: Van Cost per Day</label>
+              <span class="text-[#A52323] font-extrabold">₹<span id="sim-van-val">2,500</span></span>
+            </div>
+            <input id="sim-van" type="range" min="2200" max="2800" step="100" value="2500" oninput="recalcSimulator()" class="w-full" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>₹2,200</span><span>₹2,500 (field midpoint)</span><span>₹2,800</span></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <label for="sim-margin" class="text-slate-700">Stress test: Distributor Gross Margin</label>
+              <span class="text-[#A52323] font-extrabold"><span id="sim-margin-val">6.0</span>%</span>
+            </div>
+            <input id="sim-margin" type="range" min="4.5" max="8.5" step="0.5" value="6" oninput="recalcSimulator()" class="w-full" />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>4.5% (base only)</span><span>6% (plan)</span><span>8.5% (base + full schemes)</span></div>
+          </div>
+        </div>
+
+        <!-- Scale it up -->
+        <div class="mt-5 rounded-2xl bg-gradient-to-r from-[#4F2170] to-[#36144F] text-white p-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F5A623]">Scale it up</span>
+              <h4 class="text-base font-extrabold">From the Jharkhand pilot to the Year 3 network</h4>
+              <p class="text-xs text-white/75">Every van runs the route above. Drag to add vans: 2 in the pilot, about 169 by Year 3.</p>
+            </div>
+            <div class="w-full md:w-80">
+              <div class="flex justify-between text-xs font-bold mb-1.5"><label for="sim-vans">Number of vans</label><span class="text-[#F5A623] font-extrabold"><span id="sim-vans-val">2</span> vans</span></div>
+              <input id="sim-vans" type="range" min="2" max="169" step="1" value="2" oninput="recalcSimulator()" class="w-full" />
+              <div class="flex justify-between text-[10px] text-white/60 mt-1"><span>2 (Year 1)</span><span>36 (Year 2)</span><span>169 (Year 3)</span></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-white/10 rounded-xl p-3"><p class="text-[11px] text-white/70">Villages restocked weekly</p><p id="scale-villages" class="text-xl font-extrabold">600</p></div>
+            <div class="bg-white/10 rounded-xl p-3"><p class="text-[11px] text-white/70">Saathi Points (livelihoods)</p><p id="scale-saathi" class="text-xl font-extrabold">120</p></div>
+            <div class="bg-white/10 rounded-xl p-3"><p class="text-[11px] text-white/70">New rural billing a year</p><p id="scale-billing" class="text-xl font-extrabold text-[#F5A623]">₹2.8 crore</p></div>
+            <div class="bg-white/10 rounded-xl p-3"><p class="text-[11px] text-white/70">People in served villages</p><p id="scale-people" class="text-xl font-extrabold">18 lakh</p></div>
+          </div>
+          <p class="text-[10px] text-white/60 mt-3">Estimates: 6 route days a week, 312 a year; each hub serves 5 villages; about 3,000 people per village (target villages hold 2,000 to 5,000). Billing is at distributor level.</p>
         </div>
       </div>
 
@@ -1530,8 +1606,8 @@
     const dashboardData = {
       all: {
         y1: { nsm: '+600', saathi: '120', outlets: '600', oTag: '+0.6% reach', nd: '40%', ndTag: 'Pilot baseline', haats: '120', hTag: '2 vans', rpo: '₹42,000', rTag: 'Cost to serve 6.0%', mix: [46, 33, 15, 6] },
-        y2: { nsm: '+10,600', saathi: '2,120', outlets: '10,600', oTag: '+11% reach', nd: '60%', ndTag: 'Gate 2 met', haats: '2,120', hTag: 'about 37 vans', rpo: '₹45,000', rTag: 'Cost to serve 5.6%', mix: [44, 34, 15, 7] },
-        y3: { nsm: '+50,600', saathi: '10,120', outlets: '50,600', oTag: '+50% reach', nd: '65%', ndTag: '+25 pp vs pilot', haats: '10,120', hTag: 'about 172 vans', rpo: '₹48,000', rTag: 'Cost to serve 5.2%', mix: [42, 34, 15, 9] }
+        y2: { nsm: '+10,600', saathi: '2,120', outlets: '10,600', oTag: '+11% reach', nd: '60%', ndTag: 'Gate 2 met', haats: '2,120', hTag: 'about 36 vans', rpo: '₹45,000', rTag: 'Cost to serve 5.6%', mix: [44, 34, 15, 7] },
+        y3: { nsm: '+50,600', saathi: '10,120', outlets: '50,600', oTag: '+50% reach', nd: '65%', ndTag: '+25 pp vs pilot', haats: '10,120', hTag: 'about 169 vans', rpo: '₹48,000', rTag: 'Cost to serve 5.2%', mix: [42, 34, 15, 9] }
       },
       w1: {
         y1: { nsm: '+600', saathi: '120', outlets: '600', oTag: '4 districts', nd: '40%', ndTag: 'Pilot baseline', haats: '120', hTag: '2 vans', rpo: '₹42,000', rTag: 'Gate 1 test', mix: [47, 33, 15, 5] },
@@ -1540,13 +1616,13 @@
       },
       w2: {
         y1: { nsm: 'Starts Year 2', saathi: '0', outlets: '—', oTag: 'After Gate 1', nd: '—', ndTag: 'Not started', haats: '—', hTag: 'Not started', rpo: '—', rTag: 'Not started', mix: [0, 0, 0, 0] },
-        y2: { nsm: '+10,000', saathi: '2,000', outlets: '10,000', oTag: '4 states', nd: '55%', ndTag: 'Ramp-up', haats: '2,000', hTag: 'about 35 vans', rpo: '₹44,000', rTag: 'Cost to serve 5.7%', mix: [45, 34, 15, 6] },
-        y3: { nsm: '+10,000', saathi: '2,000', outlets: '10,000', oTag: 'Deepening', nd: '65%', ndTag: '+10 pp', haats: '2,000', hTag: 'about 35 vans', rpo: '₹47,000', rTag: 'Cost to serve 5.3%', mix: [42, 34, 15, 9] }
+        y2: { nsm: '+10,000', saathi: '2,000', outlets: '10,000', oTag: '4 states', nd: '55%', ndTag: 'Ramp-up', haats: '2,000', hTag: 'about 34 vans', rpo: '₹44,000', rTag: 'Cost to serve 5.7%', mix: [45, 34, 15, 6] },
+        y3: { nsm: '+10,000', saathi: '2,000', outlets: '10,000', oTag: 'Deepening', nd: '65%', ndTag: '+10 pp', haats: '2,000', hTag: 'about 34 vans', rpo: '₹47,000', rTag: 'Cost to serve 5.3%', mix: [42, 34, 15, 9] }
       },
       w3: {
         y1: { nsm: 'Starts Year 3', saathi: '0', outlets: '—', oTag: 'After Gate 2', nd: '—', ndTag: 'Not started', haats: '—', hTag: 'Not started', rpo: '—', rTag: 'Not started', mix: [0, 0, 0, 0] },
         y2: { nsm: 'Starts Year 3', saathi: '0', outlets: '—', oTag: 'After Gate 2', nd: '—', ndTag: 'Not started', haats: '—', hTag: 'Not started', rpo: '—', rTag: 'Not started', mix: [0, 0, 0, 0] },
-        y3: { nsm: '+40,000', saathi: '8,000', outlets: '40,000', oTag: '9 priority states', nd: '55%', ndTag: 'Ramp-up', haats: '8,000', hTag: 'about 135 vans', rpo: '₹44,000', rTag: 'Cost to serve 5.7%', mix: [43, 34, 15, 8] }
+        y3: { nsm: '+40,000', saathi: '8,000', outlets: '40,000', oTag: '9 priority states', nd: '55%', ndTag: 'Ramp-up', haats: '8,000', hTag: 'about 133 vans', rpo: '₹44,000', rTag: 'Cost to serve 5.7%', mix: [43, 34, 15, 8] }
       }
     };
 
@@ -1629,7 +1705,6 @@
         `;
       });
 
-      svgContent += `<polyline points="${tops.join(' ')}" fill="none" stroke="#287819" stroke-width="2" stroke-dasharray="5 3" />`;
 
       group.innerHTML = svgContent;
     }
@@ -1653,36 +1728,66 @@
       recalcSimulator();
     }
 
+    function fmtCrore(r) {
+      if (r >= 1e7) return '₹' + (r / 1e7).toFixed(r >= 1e9 ? 0 : 1) + ' crore';
+      return '₹' + (r / 1e5).toFixed(1) + ' lakh';
+    }
+    function fmtPeople(n) {
+      if (n >= 1e7) return (n / 1e7).toFixed(1) + ' crore';
+      return Math.round(n / 1e5) + ' lakh';
+    }
+
     function recalcSimulator() {
-      const VAN_COST = 2500;      // ₹ per van day (sub-stockist interview: ₹2,200 to ₹2,800)
-      const MARGIN = 0.06;        // gross distributor margin incl. schemes (4.5–6% base + 1.5–2.5% schemes, rounded)
-      const FLOOR = 42000;        // ₹2,500 ÷ 6% ≈ ₹41,700, rounded up
+      const vanCost = parseInt(document.getElementById('sim-van').value, 10);           // field: ₹2,200 to ₹2,800 a day
+      const margin = parseFloat(document.getElementById('sim-margin').value) / 100;     // field: 4.5–6% base + 1.5–2.5% schemes
+      const floor = Math.ceil(vanCost / margin / 1000) * 1000;                          // default ₹2,500 ÷ 6% → ₹42,000
       const hub = dropFreq === 'weekly';
       const dropValue = parseInt(document.getElementById('sim-aov').value, 10);
       const drops = parseInt(document.getElementById('sim-mix').value, 10);
+      const vans = parseInt(document.getElementById('sim-vans').value, 10);
       document.getElementById('sim-aov').disabled = !hub;
       document.getElementById('sim-mix').disabled = !hub;
 
       document.getElementById('sim-aov-val').textContent = (hub ? dropValue : 875).toLocaleString('en-IN');
       document.getElementById('sim-mix-val').textContent = hub ? drops : 21;
+      document.getElementById('sim-van-val').textContent = vanCost.toLocaleString('en-IN');
+      document.getElementById('sim-margin-val').textContent = (margin * 100).toFixed(1);
+      document.getElementById('sim-vans-val').textContent = vans;
 
       const billing = hub ? dropValue * drops : 21 * 875;
-      const profit = Math.round(billing * MARGIN - VAN_COST);
-      const cts = (VAN_COST / billing) * 100;
+      const profit = Math.round(billing * margin - vanCost);
+      const cts = (vanCost / billing) * 100;
+      const ok = billing >= floor;
 
       const netEl = document.getElementById('sim-net-margin');
       const profitEl = document.getElementById('sim-monthly-profit');
       netEl.textContent = '₹' + billing.toLocaleString('en-IN');
+      netEl.nextElementSibling.textContent = 'Floor: ₹' + floor.toLocaleString('en-IN');
       profitEl.textContent = (profit >= 0 ? '+₹' : '−₹') + Math.abs(profit).toLocaleString('en-IN');
+      profitEl.nextElementSibling.textContent = (margin * 100).toFixed(1) + '% margin minus ₹' + vanCost.toLocaleString('en-IN') + ' van';
       document.getElementById('sim-payback').textContent = cts.toFixed(1) + '%';
 
-      const ok = billing >= FLOOR;
       const pill = document.getElementById('sim-status-pill');
-      pill.textContent = ok ? 'Viable — Clears the ₹42,000 Floor'
-        : (hub ? 'Below the ₹42,000 Floor — needs ' + Math.ceil(FLOOR / dropValue) + ' drops at this value' : 'Scattered route loses money — switch to Saathi hub drops');
+      pill.textContent = ok ? 'Viable — Clears the ₹' + floor.toLocaleString('en-IN') + ' Floor'
+        : (hub ? 'Below the ₹' + floor.toLocaleString('en-IN') + ' Floor — needs ' + Math.ceil(floor / dropValue) + ' drops at this value'
+               : 'Scattered route loses money — switch to Saathi hub drops');
       pill.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold self-start md:self-center ' + (ok ? 'bg-emerald-100 text-[#287819]' : 'bg-red-100 text-[#A52323]');
       netEl.className = 'text-2xl font-extrabold mt-1 ' + (ok ? 'text-[#287819]' : 'text-[#A52323]');
       profitEl.className = 'text-2xl font-extrabold mt-1 ' + (profit >= 0 ? 'text-[#4F2170]' : 'text-[#A52323]');
+
+      // Impact of one route: hubs a week × 5 villages each (scattered: one outlet per stop)
+      const villagesPerVan = hub ? drops * 6 * 5 : 21 * 6;
+      document.getElementById('imp-villages').textContent = villagesPerVan.toLocaleString('en-IN');
+      document.getElementById('imp-saathi').textContent = hub ? '₹' + Math.round(dropValue * 0.05 * 52 / 12).toLocaleString('en-IN') : '—';
+      const distMonth = profit * 26;
+      document.getElementById('imp-dist').textContent = (distMonth >= 0 ? '₹' : '−₹') + Math.abs(distMonth).toLocaleString('en-IN');
+
+      // Scale it up
+      const villages = vans * villagesPerVan;
+      document.getElementById('scale-villages').textContent = villages.toLocaleString('en-IN');
+      document.getElementById('scale-saathi').textContent = hub ? (vans * drops * 6).toLocaleString('en-IN') : '—';
+      document.getElementById('scale-billing').textContent = fmtCrore(vans * billing * 312);
+      document.getElementById('scale-people').textContent = fmtPeople(villages * 3000);
     }
 
     // Initialize on load
