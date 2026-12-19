@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mondelēz Maestros 2026 | Project Saathi & Rural Command Center — Team Back to Bond</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) tailwind.config = { theme: { extend: { colors: {
+      'mdlz-purple': { DEFAULT: '#4F2170', light: '#F3ECF8', dark: '#36144F' },
+      'mdlz-wheat': { DEFAULT: '#E18719', dark: '#D9821B' },
+      'mdlz-green': '#287819',
+      'mdlz-red': '#A52323'
+    } } } };
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
@@ -129,6 +137,13 @@
             <path d="M8 17v-3"></path>
           </svg>
           <span>2. Rural Command Center (RTM &amp; Viability)</span>
+        </button>
+        <button id="tab-btn-field" onclick="switchTab('field')"
+          class="flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-white/85 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>3. Field Insights</span>
         </button>
       </nav>
     </div>
@@ -333,7 +348,7 @@
             Turning the Village Kirana Gatekeeper into a Brand Advocate
           </h2>
           <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-            In rural India, the shopkeeper acts as the primary <strong class="text-[#4F2170]">Trade Intermediary &amp; Opinion Leader</strong>. Our primary field study (<span class="font-semibold text-slate-800">n=120 consumers, n=30 kiranas</span>) shows <span class="font-semibold text-[#A52323]">48% of counterfeit leakage</span> happens due to branded stockouts and <span class="font-semibold text-[#A52323]">57% avoid chocolates in summer</span> due to melting. Project Saathi locks in outlets using <strong class="text-[#4F2170]">Structural Bonds</strong>, <strong class="text-[#4F2170]">Loss-Aversion Nudges</strong>, and <strong class="text-[#4F2170]">Stimulus Discrimination QR Verification</strong>.
+            In rural India, the shopkeeper acts as the primary <strong class="text-[#4F2170]">Trade Intermediary &amp; Opinion Leader</strong>. Our field dipstick (<span class="font-semibold text-slate-800">8 retailers, 8 shoppers, 1 sub-stockist</span> across Jharkhand, Bihar and West Bengal) found that <span class="font-semibold text-[#A52323]">half of shoppers lost a Mondelēz purchase</span> to a missing, melted or look-alike pack, and <span class="font-semibold text-[#A52323]">3 of 8 retailers avoid Dairy Milk in summer</span> because it melts. Project Saathi locks in outlets using <strong class="text-[#4F2170]">Structural Bonds</strong>, <strong class="text-[#4F2170]">Loss-Aversion Nudges</strong>, and <strong class="text-[#4F2170]">Stimulus Discrimination QR Verification</strong>.
           </p>
         </div>
 
@@ -751,31 +766,271 @@
           <div class="bg-[#F3ECF8] border border-[#4F2170]/20 rounded-xl p-4">
             <div class="flex items-center justify-between mb-2">
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4F2170]">
-                Field Study Grounding
+                Field Insights
               </span>
               <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white text-[#4F2170]">
-                n=120 Consumers • n=30 Kiranas
+                8 Retailers • 8 Shoppers • 1 Sub-Stockist
               </span>
             </div>
             <ul class="space-y-1.5 text-xs text-slate-700">
               <li class="flex items-start gap-2">
-                <span class="font-extrabold text-[#E18719]">64%</span>
-                <span>anchor daily impulse at <strong>₹5</strong>; <strong>16%</strong> trade up to ₹20+ for weddings/festivals.</span>
+                <span class="font-extrabold text-[#E18719] shrink-0">8 of 8</span>
+                <span>outlets name <strong>₹1 or ₹5</strong> packs as best-sellers; ₹5 is about 70% of volume at a Patamda kirana.</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="font-extrabold text-[#A52323]">48%</span>
-                <span>of counterfeit leakage is driven by <strong>branded stockouts</strong> at village kiranas.</span>
+                <span class="font-extrabold text-[#A52323] shrink-0">4 of 8</span>
+                <span>shoppers lost a Mondelēz purchase to a <strong>missing, melted or look-alike</strong> pack, not to price.</span>
               </li>
               <li class="flex items-start gap-2">
-                <span class="font-extrabold text-[#287819]">63%</span>
-                <span>of shopkeepers are ready for weekly <strong>WhatsApp / Lite micro-ordering</strong>.</span>
+                <span class="font-extrabold text-[#287819] shrink-0">1 of 8</span>
+                <span>retailers use a distributor app, though all take UPI; orders go by <strong>WhatsApp voice notes</strong>, calls and slips.</span>
               </li>
             </ul>
+            <button onclick="switchTab('field'); window.scrollTo({top: 0, behavior: 'smooth'});"
+              class="mt-3 w-full text-xs font-bold px-3 py-2 rounded-lg bg-[#4F2170] text-white hover:bg-[#36144F] transition">
+              Open retailer, shopper and sub-stockist voices &rarr;
+            </button>
           </div>
         </div>
 
       </div>
     </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: FIELD INSIGHTS — RETAILER, SHOPPER & SUB-STOCKIST VOICES     -->
+    <!-- ===================================================================== -->
+<section id="view-field" class="hidden">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-mdlz-purple-light text-mdlz-purple mb-2">
+        Primary Dipstick • Jharkhand / Bihar / WB Cluster
+      </span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900">
+        Field Voices &amp; Ground Reality
+      </h2>
+      <p class="text-sm text-gray-600 mt-1">
+        Qualitative insights from 8 rural retailers, 8 shoppers &amp; 1 sub-stockist benchmark validating the Project Saathi RTM model.
+      </p>
+    </div>
+
+    <!-- Toggle Tabs -->
+    <div class="inline-flex rounded-xl bg-gray-100 p-1 border border-gray-200 self-start">
+      <button onclick="switchFieldTab('retailers')" id="tab-retailers"
+        class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-mdlz-purple text-white shadow-sm transition">
+        Retailer Voices (8)
+      </button>
+      <button onclick="switchFieldTab('shoppers')" id="tab-shoppers"
+        class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg text-gray-600 hover:text-gray-900 transition">
+        Shopper Voices (8)
+      </button>
+      <button onclick="switchFieldTab('distributor')" id="tab-distributor"
+        class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg text-gray-600 hover:text-gray-900 transition">
+        Sub-Stockist Math
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick KPI Strip -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <p class="text-xs font-medium text-gray-500 uppercase">Velocity Anchor</p>
+      <p class="text-2xl font-extrabold text-mdlz-purple mt-1">₹5 Pack</p>
+      <p class="text-xs text-gray-600 mt-1">~70% of volume at a Patamda kirana</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <p class="text-xs font-medium text-gray-500 uppercase">Replenishment Gap</p>
+      <p class="text-2xl font-extrabold text-mdlz-wheat-dark mt-1">10–20 Days</p>
+      <p class="text-xs text-gray-600 mt-1">Off-route outlets: self-pickup or wholesaler</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <p class="text-xs font-medium text-gray-500 uppercase">Van Break-Even</p>
+      <p class="text-2xl font-extrabold text-mdlz-red mt-1">₹42K / day</p>
+      <p class="text-xs text-gray-600 mt-1">Vs. ₹900 avg. rural bill</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <p class="text-xs font-medium text-gray-500 uppercase">Digital Readiness</p>
+      <p class="text-2xl font-extrabold text-mdlz-green mt-1">UPI + WhatsApp</p>
+      <p class="text-xs text-gray-600 mt-1">High adoption, low app fluency</p>
+    </div>
+  </div>
+
+  <!-- PANEL 1: RETAILER VOICES -->
+  <div id="panel-retailers" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">Village Kirana</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹5 / ₹1</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Patamda, East Singhbhum (JH)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~28 km from Jamshedpur • Self-pickup (12–15d)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Stocks Perk, 5 Star, Oreo ₹10; skips Dairy Milk in summer (melts). Faces look-alike <em>"Dairy Rich"</em> bars.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: Delivery gaps &amp; heat spoilage</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">Highway Tea Stall</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹1 / ₹5</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Chandil, Seraikela (JH)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~32 km from Jamshedpur • Sub-stockist van (7d)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Stocks Halls, Clorets, Oreo ₹5/₹10; no Tang/Bournvita. Uses PhonePe daily, zero B2B app.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: Stockouts on ₹5 packs</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">Haat Semi-Wholesaler</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹5 / ₹10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Potka, East Singhbhum (JH)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~22 km from Jamshedpur • Route van (2x/wk)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Full core range; skips ₹50+ packs. Uses UPI + handwritten WhatsApp lists.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: Credit squeeze &amp; margins</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">Interior General Store</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹5 / ₹2</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Barhi, Hazaribagh (JH)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~38 km from town • Shared Bolero (20d)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Stocks 5 Star ₹5 &amp; Chocobakes; avoids Bournvita jars. Regional cream biscuits dominate.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: High transport cost</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">School-Gate Kirana</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹1 / ₹5</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Bishnupur, Bankura (WB)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~18 km from town • 2-wheeler agent (7d)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Gems ₹5, Perk ₹5, Eclairs ₹1. Local toy-surprise cones give 25–30% margin vs. 10–12%.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: Lower branded margins</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">Paan &amp; Snack Shop</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹1 / ₹5</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Koderma Block (JH)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~15 km from Jhumri Telaiya • Wholesaler (10d)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Halls ₹1, Perk ₹5, Oreo ₹10; no cooler for Dairy Milk. Uncomfortable with English apps.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: Fair &amp; wedding stockouts</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">Agri-Market Kirana</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹5 / ₹10</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Sonepur, Saran (BR)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~25 km from Patna • Route van (7–10d)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Dairy Milk ₹10, Oreo ₹10, Tang ₹5 sachets. Sends WhatsApp voice notes to salesman.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: Melted returns delayed</p>
+    </div>
+
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm hover:border-mdlz-purple transition">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-bold text-mdlz-purple uppercase">Mini-Supermart</span>
+        <span class="text-[11px] bg-mdlz-purple-light text-mdlz-purple px-2 py-0.5 rounded-full font-semibold">₹10 / ₹20+</span>
+      </div>
+      <h3 class="font-bold text-gray-900 text-sm">Ghatshila, East Singhbhum (JH)</h3>
+      <p class="text-[11px] text-gray-500 mb-2">~45 km from Jamshedpur • Auth. distributor (2x/wk)</p>
+      <p class="text-xs text-gray-700 leading-relaxed">Celebrations ₹50/₹100 in festivals; slow off-season Silk. App lags frequently.</p>
+      <p class="mt-3 pt-2 border-t border-gray-100 text-[11px] font-semibold text-mdlz-red">Pain: Pre-festival credit tightness</p>
+    </div>
+  </div>
+
+  <!-- PANEL 2: SHOPPER VOICES -->
+  <div id="panel-shoppers" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">Rural Mother (32) • Patamda</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> ₹5 glucose biscuits, Bournvita sachets at evening tea.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> Sees Oreo ₹10 as a "treat"—local ₹5 packs give 2x biscuits.</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">School Child (11) • Bishnupur</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> ₹1 sour candies, ₹5 Gems/Perk outside school gate.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> ₹5 pocket money buys 5 local toffees to share with friends.</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">Young Man (21) • Chandil</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> ₹10 Oreo, Dairy Milk, Halls at highway tea stall.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> Shops skip Dairy Milk in summer or sell soft, bloomed bars.</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">Young Mother (27) • Potka</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> Celebrations ₹50/₹100 &amp; mithai for Puja/Chhath at weekly haat.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> Village kirana only stocks ₹5 items; town is 20+ km away.</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">Young Man (24) • Sonepur</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> ₹5 5-Star, Chocobakes, Tang ₹5 at agri-mandi break.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> Unfamiliar with new variants; shopkeeper pushes local wafers.</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">School Child (9) • Barhi</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> ₹1 Eclairs &amp; look-alike "Dairy Rich" ₹5 bars.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> Can't tell real Cadbury from purple counterfeit copies.</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">Rural Mother (38) • Koderma</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> ₹5–₹10 regional biscuits &amp; Tang ₹10 for unexpected guests.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> Views packaged chocolates as "city luxury" vs. practical biscuits.</p>
+    </div>
+    <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <span class="text-xs font-bold text-mdlz-wheat-dark uppercase">Young Man (19) • Ghatshila</span>
+      <p class="text-xs text-gray-700 mt-2"><strong>Buys:</strong> ₹10 Oreo, ₹5 Perk, occasional Silk ₹20 on match days.</p>
+      <p class="text-xs text-gray-600 mt-2"><strong>Barrier:</strong> Sees Silk/Oreo Reels, but ₹40–₹80 packs exceed daily budget.</p>
+    </div>
+  </div>
+
+  <!-- PANEL 3: SUB-STOCKIST BENCHMARK -->
+  <div id="panel-distributor" class="hidden bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-mdlz-purple">Unit Economics Proof</span>
+        <h3 class="text-xl font-extrabold text-gray-900 mt-1">Why Direct Vans Fail in Deep Rural India</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-gray-700">
+          <li class="flex justify-between border-b border-gray-100 pb-1.5"><span>Mini-LCV running cost (70–90 km/day)</span><strong class="text-gray-900">₹2,200 – ₹2,800/day</strong></li>
+          <li class="flex justify-between border-b border-gray-100 pb-1.5"><span>Outlets covered per rural route day</span><strong class="text-gray-900">18 – 24 outlets</strong></li>
+          <li class="flex justify-between border-b border-gray-100 pb-1.5"><span>Average Order Value (AOV) per outlet</span><strong class="text-gray-900">₹650 – ₹1,100</strong></li>
+          <li class="flex justify-between border-b border-gray-100 pb-1.5"><span>Gross distributor margin (+ scheme)</span><strong class="text-gray-900">4.5–6% (+1.5–2.5%)</strong></li>
+          <li class="flex justify-between pt-1"><span>Daily billing needed to break even</span><strong class="text-mdlz-red">₹42,000 – ₹45,000/day</strong></li>
+        </ul>
+      </div>
+      <div class="bg-mdlz-purple-light rounded-xl p-5 border border-mdlz-purple/20">
+        <p class="text-xs font-bold uppercase text-mdlz-purple mb-2">How Project Saathi Flips the Math</p>
+        <p class="text-sm text-gray-800 leading-relaxed">
+          Cost-per-drop on a direct rural van (~₹115) wipes out the entire gross margin on a ₹900 village bill (~₹54).
+        </p>
+        <p class="text-sm text-gray-800 leading-relaxed mt-3">
+          By aggregating WhatsApp pre-orders through <strong>1 village Saathi / haat drop-point</strong> with <strong>instant UPI settlement</strong>, Mondelēz hits profitable drop density, eliminates "no-order" stops, and frees locked working capital.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function switchFieldTab(tab) {
+    ['retailers', 'shoppers', 'distributor'].forEach(id => {
+      document.getElementById('panel-' + id).classList.add('hidden');
+      const btn = document.getElementById('tab-' + id);
+      btn.classList.remove('bg-mdlz-purple', 'text-white', 'shadow-sm');
+      btn.classList.add('text-gray-600');
+    });
+    document.getElementById('panel-' + tab).classList.remove('hidden');
+    const active = document.getElementById('tab-' + tab);
+    active.classList.add('bg-mdlz-purple', 'text-white', 'shadow-sm');
+    active.classList.remove('text-gray-600');
+  }
+</script>
 
   </main>
 
@@ -1255,23 +1510,16 @@
     // 2. TAB SWITCHER
     // =========================================================================
     function switchTab(tabName) {
-      const saathiView = document.getElementById('view-saathi');
-      const dashView = document.getElementById('view-dashboard');
-      const btnSaathi = document.getElementById('tab-btn-saathi');
-      const btnDash = document.getElementById('tab-btn-dashboard');
-
-      if (tabName === 'saathi') {
-        saathiView.classList.remove('hidden');
-        dashView.classList.add('hidden');
-        btnSaathi.className = 'flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-[#E18719] text-[#2A0F46] shadow';
-        btnDash.className = 'flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-white/85 hover:text-white';
-      } else {
-        saathiView.classList.add('hidden');
-        dashView.classList.remove('hidden');
-        btnDash.className = 'flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-[#E18719] text-[#2A0F46] shadow';
-        btnSaathi.className = 'flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-white/85 hover:text-white';
-        updateDashboard();
-      }
+      const ACTIVE = 'flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-[#E18719] text-[#2A0F46] shadow';
+      const IDLE = 'flex-1 lg:flex-initial px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-white/85 hover:text-white';
+      ['saathi', 'dashboard', 'field'].forEach(function (name) {
+        const view = document.getElementById('view-' + name);
+        const btn = document.getElementById('tab-btn-' + name);
+        if (!view || !btn) return;
+        view.classList.toggle('hidden', name !== tabName);
+        btn.className = name === tabName ? ACTIVE : IDLE;
+      });
+      if (tabName === 'dashboard') updateDashboard();
     }
 
     // =========================================================================
